@@ -1,7 +1,7 @@
 {
   "name": "zorg",
-  "version": "1.0.0",
-  "description": "Z.O.R.G multiplayer zombie survival",
+  "version": "1.1.0",
+  "description": "Z.O.R.G - tarayıcıda oynanan, çok oyunculu 2D zombi hayatta kalma oyunu",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "engines": { "node": ">=18" }

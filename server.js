@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 // Z.O.R.G sunucusu — bağımlılık yok (sadece Node.js).
 // Çalıştır:  node server.js [port]      (varsayılan 3000)
-// Oyunu aç:  http://SUNUCU_IP:3000
+// Oyunu aç:  http://localhost:3000  (arkadaşların: http://SENIN_IP:3000)
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const PORT = +process.env.PORT || +process.argv[2] || 3000;
 const MAXMSG = 1 << 20, GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 const rooms = new Map(), conns = new Set();
 
-const readHtml = () => { try { return fs.readFileSync(path.join(__dirname, 'zorg.html')); } catch (e) { return null; } };
+const readHtml = () => {
+  for (const f of ['index.html', 'zorg.html']) { try { return fs.readFileSync(path.join(__dirname, f)); } catch (e) {} }
+  return null;
+};
 const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
   if (u === '/' || u === '/zorg.html' || u === '/index.html') {
     const h = readHtml();
-    if (!h) { res.writeHead(404); return res.end('zorg.html bulunamadi (server.js ile ayni klasorde olmali)'); }
+    if (!h) { res.writeHead(404); return res.end('index.html bulunamadi (server.js ile ayni klasorde olmali)'); }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     return res.end(h);
   }
